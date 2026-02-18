@@ -1,0 +1,42 @@
+{
+  "name": "@vishinvents/aerostat-charts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "WebGL-powered charts with spring-physics transitions. Built on Aerostat.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./core": {
+      "import": "./dist/core.js",
+      "types": "./dist/core.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vishinvents/aerostat": "^0.1.1"
+  },
+  "devDependencies": {
+    "terser": "^5.46.0",
+    "typescript": "^5.3.0",
+    "vite": "^6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inventhq/aerostat-charts.git"
+  },
+  "homepage": "https://github.com/inventhq/aerostat-charts",
+  "keywords": ["charts", "webgl", "visualization", "sankey", "streaming", "monochrome", "spatial", "vr"],
+  "license": "MIT"
+}

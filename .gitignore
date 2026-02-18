@@ -1,0 +1,7 @@
+node_modules/
+dist/
+connectors/dist/
+connectors/node_modules/
+*.min.js
+*.pre-terser.js
+.DS_Store

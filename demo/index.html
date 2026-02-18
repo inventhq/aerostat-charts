@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aerostat Charts — 1M Point Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      background: #0a0a0c;
+      color: rgba(255,255,255,0.85);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+    #chart-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0f0f14;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+    button.active {
+      background: rgba(59,130,246,0.15);
+      border-color: rgba(59,130,246,0.4);
+      color: #60a5fa;
+    }
+    select {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.5)'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+    select:hover {
+      background-color: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+    select:focus {
+      outline: none;
+      border-color: rgba(59,130,246,0.4);
+    }
+    select option {
+      background: #1a1a22;
+      color: rgba(255,255,255,0.85);
+    }
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+    .stats span {
+      color: rgba(255,255,255,0.7);
+    }
+    .stat-value {
+      color: #60a5fa !important;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>Aerostat Charts</h1>
+  <p class="subtitle">WebGL · Spring Physics · 1M+ Points @ 60fps</p>
+
+  <div id="chart-container"></div>
+
+  <div class="controls">
+    <select id="sel-chart-type">
+      <option value="step" selected>Step-Line Chart</option>
+      <option value="bar">Bar Chart</option>
+      <option value="lollipop">Lollipop Chart</option>
+      <option value="heatmap">Halftone Heatmap</option>
+      <option value="ray">Ray Chart</option>
+      <option value="bullet">Bullet Graph</option>
+      <option value="scatter">Scatter Plot</option>
+      <option value="area">Area Chart</option>
+      <option value="sparkline">Sparklines</option>
+      <option value="boxplot">Box Plot</option>
+      <option value="fiber">Photonic Fiber</option>
+      <option value="sankey">Sankey (Filled)</option>
+    </select>
+    <select id="sel-theme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="spatial">Spatial</option>
+    </select>
+    <select id="sel-points">
+      <option value="100000">100K Points</option>
+      <option value="500000">500K Points</option>
+      <option value="1000000" selected>1M Points</option>
+      <option value="5000000">5M Points</option>
+    </select>
+    <button id="btn-new-data">New Random Data</button>
+    <button id="btn-stream">Stream Data</button>
+    <button id="btn-fit">Fit All</button>
+    <button id="btn-style">Oscilloscope</button>
+  </div>
+
+  <div class="stats">
+    <div>Points: <span id="stat-points" class="stat-value">—</span></div>
+    <div>Render: <span id="stat-render" class="stat-value">—</span></div>
+    <div>FPS: <span id="stat-fps" class="stat-value">—</span></div>
+    <div>GPU Points: <span id="stat-gpu" class="stat-value">—</span></div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

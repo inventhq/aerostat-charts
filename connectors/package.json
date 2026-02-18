@@ -1,0 +1,36 @@
+{
+  "name": "@inventhq/aerostat-connectors",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Data connectors for Aerostat Charts — SSE, WebSocket, and HTTP polling helpers.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@vishinvents/aerostat-charts": ">=0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inventhq/aerostat-charts.git",
+    "directory": "connectors"
+  },
+  "homepage": "https://github.com/inventhq/aerostat-charts/tree/main/connectors",
+  "keywords": ["charts", "streaming", "sse", "websocket", "polling", "aerostat"],
+  "license": "MIT"
+}
